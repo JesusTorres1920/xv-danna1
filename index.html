@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV - Danna</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    color: white;
+    text-align: center;
+    background: url('https://images.unsplash.com/photo-1521334884684-d80222895322') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.75);
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+section {
+    padding: 60px 20px;
+}
+
+h1 {
+    font-size: 3em;
+    color: gold;
+}
+
+h2 {
+    color: #ffd700;
+}
+
+.box {
+    border: 2px solid gold;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    background: rgba(0,0,0,0.6);
+}
+
+#countdown {
+    font-size: 1.5em;
+    color: gold;
+    font-weight: bold;
+}
+
+button {
+    background: gold;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    padding: 15px;
+    border-radius: 50%;
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<section>
+    <h1>Mis XV Años</h1>
+    <h2>Danna</h2>
+    <p>“Érase una vez… una historia digna de un cuento de hadas” 🌹</p>
+</section>
+
+<section>
+    <div class="box">
+        <h2>Cuenta regresiva</h2>
+        <p id="countdown">Cargando...</p>
+    </div>
+</section>
+
+<section>
+    <div class="box">
+        <h2>Fecha</h2>
+        <p>8 de Agosto de 2026</p>
+    </div>
+</section>
+
+<section>
+    <div class="box">
+        <h2>Mis Padres</h2>
+        <p>Daniel Torres Rodríguez</p>
+        <p>Andrea Pérez Sotero</p>
+    </div>
+</section>
+
+<section>
+    <div class="box">
+        <h2>Mis Padrinos</h2>
+        <p>Juan Carlos Guerrero Islas</p>
+        <p>Verónica Torres Rodríguez</p>
+    </div>
+</section>
+
+<section>
+    <div class="box">
+        <h2>Confirmación</h2>
+        <button onclick="confirmar()">Confirmar por WhatsApp</button>
+    </div>
+</section>
+
+</div>
+
+<a class="whatsapp"
+href="https://wa.me/525531086300?text=Confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Danna%20🎉"
+target="_blank">💬</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const countdown = document.getElementById("countdown");
+    const eventDate = new Date("August 8, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
+        let now = new Date().getTime();
+        let diff = eventDate - now;
+
+        if (diff <= 0) {
+            countdown.innerHTML = "¡Hoy es el gran día! 🎉";
+            return;
+        }
+
+        let d = Math.floor(diff / (1000*60*60*24));
+        let h = Math.floor((diff / (1000*60*60)) % 24);
+        let m = Math.floor((diff / (1000*60)) % 60);
+        let s = Math.floor((diff / 1000) % 60);
+
+        countdown.innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+});
+
+function confirmar(){
+    let mensaje = "Hola, confirmo mi asistencia a los XV de Danna 🎉";
+    let url = "https://wa.me/525531086300?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
